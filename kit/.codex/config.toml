@@ -1,0 +1,10 @@
+# Codex: reviewer/adversary role in its own ORCA worktree. Check the key names against the Codex docs on day 1.
+model = "gpt-6.2-astra"
+model_reasoning_effort = "high"
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[profiles.bulk]
+# for writing many tests / fixtures cheaply
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
