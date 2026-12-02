@@ -14,7 +14,7 @@
 | Hour | Gate | Who | Output |
 |---|---|---|---|
 | 0-0.5 | 0 rubric | you | rules checked (README list), kit installed + committed, ORCA worktrees created, log.txt path confirmed |
-| 0.5-1.5 | 1 plan | Claude (01) → Codex (02) | SPEC.md, plan reviewed |
+| 0.5-1.5 | 1 plan | Claude (01) ∥ Codex (02b independent spec + oracle) → Codex (02) | SPEC.md diffed with SPEC-codex.md, plan reviewed |
 | 1.5-2.5 | 2 architecture | Claude (03) | DECISIONS/CONSTANTS/FAILURE-MODES/threat model |
 | 2.5-6 | 4 implement | Claude (04) | end-to-end run + tests + cache |
 | ~6 | baseline | Claude (05) | noise floor + field-level baseline |

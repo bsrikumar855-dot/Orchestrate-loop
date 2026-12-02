@@ -22,6 +22,11 @@ Find: requirements SPEC.md missed or misquoted, contract errors, places the plan
 [paste plan]
 
 ---
+## 02b · Independent spec + oracle tests (Codex, before seeing Claude's work)
+Use codex-review. From problem_statement.md and AGENTS.md only (do not open SPEC.md or code): 1) write SPEC-codex.md, every requirement and tie-break numbered with its quoted source line; 2) write failing tests in tests/oracle/ for the output contract and each tie-break; 3) hand-derive expected output for 10 sample rows in ORACLE.md with the reasoning per row. Report what you found ambiguous.
+→ Claude: "Diff SPEC.md against SPEC-codex.md. Resolve every disagreement with the quoted line; log decisions. Oracle tests must pass before the engine is done."
+
+---
 ## 03 · Architecture + design docs (Claude Code)
 Reviewer findings below. Address each one: accept and change, or reject with reasons (log both).
 Then gate 2: write DECISIONS.md (D-1…), CONSTANTS.md, FAILURE-MODES.md and the threat model (attacker-controlled fields → which code may read them), plus the decision engine as an ordered rule table with `reads` sets. Then the implementation plan as vertical slices; the first full sample run must exist by hour ~6.
