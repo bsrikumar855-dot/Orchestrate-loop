@@ -55,6 +55,7 @@ Then paste prompt 01 in `prompts/PROMPTS.md` as the first Claude Code message.
 - `.agents/skills/`: the same core skills for Codex, plus `codex-review`
 - `.codex/config.toml`: Codex defaults
 - `templates/`: DECISIONS.md, CONSTANTS.md, CHANGELOG-RECORD.md, FAILURE-MODES.md, INTERVIEW.md
+- `prompts/PREP.md`: P1 ORCA dry run (Dec 4-5), P2 Responses API tool-loop prototype (Dec 10)
 - `prompts/PROMPTS.md`: 01 kickoff → 08 freeze + interview drill, in order
 - `TIMELINE.md`: pre-event days + event-day hour plan
 - `DUAL-AGENT-PLAYBOOK.md`: Claude + Codex at full capacity: per-phase split, independent spec/tests/oracle, bake-off, handoff protocol, effort ladder, rate limits
