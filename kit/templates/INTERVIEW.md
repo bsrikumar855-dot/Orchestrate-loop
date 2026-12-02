@@ -39,6 +39,15 @@ For every topic write exactly three lines:
 **Never say an internal ID out loud.** Translate it ("the timing-only matching change") or skip it.
 Must-have answer: "How is this an agent?" → name the tools, show one row's trace where the model chose the sequence.
 
+## Live demo (have it ready)
+`python main.py audit --case <id> --explain`: walk one row through its tool trace: which tools the model chose, what the gate diffed, the final row.
+
+## Weak spots of the gated-agent design (prepare honest answers)
+1. "What does the LLM actually decide?" → name exactly where the model can change output (e.g. ties with distinguishing evidence, extraction from screenshots/text), and where it can't, and why.
+2. "Your guard overrides the model, so why have the model?" → disagreement count and what the logged disagreements showed.
+3. "Your agreement number is against your own engine." → say so first; give the labeled-sample result separately.
+4. "Which heuristics carry risk?" → name each tie-break and how many rows rest on it.
+
 ## Red flags to avoid (lost points in Oct)
 - Generic claims ("robust", "scalable") with no artifact
 - Internal codes and dense numbers instead of plain sentences
