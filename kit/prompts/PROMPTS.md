@@ -4,7 +4,7 @@
 ## 01 · Kickoff (Claude Code, first message, Plan mode ON)
 You already read AGENTS.md and are logging to log.txt per its rules. Keep doing that every turn, unprompted. This adds strategy; it does not replace AGENTS.md.
 Load .claude/skills/orchestrate-core, principal-architect, claude-code-max and top-finishers, and apply them throughout.
-Deadline: [date time IST]. Work Plan → Build → Review: state your plan and reasoning before building, be specific while building, say why you reject your own first draft, and name the phase gate each cycle.
+Build until 5 PM IST [date]; then package and submit. Work Plan → Build → Review: state your plan and reasoning before building, be specific while building, say why you reject your own first draft, and name the phase gate each cycle.
 Gate 0-1 now, no code yet:
 1. Read problem_statement.md fully. Write SPEC.md: every requirement, rule, tie-break and edge case, numbered, each with its quoted source line.
 2. Exact output contract from AGENTS.md [section]: columns, order, types, allowed values.
@@ -29,7 +29,7 @@ Use codex-review. From problem_statement.md and AGENTS.md only (do not open SPEC
 ---
 ## 03 · Architecture + design docs (Claude Code)
 Reviewer findings below. Address each one: accept and change, or reject with reasons (log both).
-Then gate 2: write DECISIONS.md (D-1…), CONSTANTS.md, FAILURE-MODES.md and the threat model (attacker-controlled fields → which code may read them), plus the decision engine as an ordered rule table with `reads` sets. Then the implementation plan as vertical slices; the first full sample run must exist by hour ~6.
+Then gate 2: write DECISIONS.md (D-1…), CONSTANTS.md, FAILURE-MODES.md and the threat model (attacker-controlled fields → which code may read them), plus the decision engine as an ordered rule table with `reads` sets. Then the implementation plan as vertical slices; a full end-to-end sample run comes before polishing any single part.
 [paste Codex findings]
 
 ---

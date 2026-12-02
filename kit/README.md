@@ -57,7 +57,7 @@ Then paste prompt 01 in `prompts/PROMPTS.md` as the first Claude Code message.
 - `templates/`: DECISIONS.md, CONSTANTS.md, CHANGELOG-RECORD.md, FAILURE-MODES.md, INTERVIEW.md
 - `prompts/PREP.md`: P1 ORCA dry run (Dec 4-5), P2 Responses API tool-loop prototype (Dec 10)
 - `prompts/PROMPTS.md`: 01 kickoff → 08 freeze + interview drill, in order
-- `TIMELINE.md`: pre-event days + event-day hour plan
+- `TIMELINE.md`: pre-event days + event-day step order (build until 5 PM IST, then submit; interview after)
 - `DUAL-AGENT-PLAYBOOK.md`: Claude + Codex at full capacity: per-phase split, independent spec/tests/oracle, bake-off, handoff protocol, effort ladder, rate limits
 - `OCT1-TEARDOWN.md`: full reverse-engineering of the Oct #1 repo (data flow, 8 tools, gate, reliability, tests, README). Patterns only
 - `WINNERS-AUDIT.md`: winners' repos audited; default architecture (tools → loop → submit → gate)

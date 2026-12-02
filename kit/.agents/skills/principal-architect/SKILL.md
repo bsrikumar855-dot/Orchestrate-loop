@@ -22,7 +22,7 @@ State the current gate at the start of every cycle.
 5. Failure-mode table (templates/FAILURE-MODES.md).
 6. System design + decision engine with ordered rules and `reads` sets.
 7. Evaluation strategy: label-free gates, labeled metrics, noise floor.
-8. Implementation plan in vertical slices: the first full end-to-end sample run by hour ~6.
+8. Implementation plan in vertical slices: a full end-to-end sample run before polishing any single part.
 
 ## Design review (run it on your own design, with severity tags)
 For each component ask:

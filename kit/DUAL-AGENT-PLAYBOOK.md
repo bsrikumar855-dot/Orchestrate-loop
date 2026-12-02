@@ -4,15 +4,15 @@ Goal: two different models catch each other's blind spots. One writer per file, 
 Default split: **Claude = builder + owner of the transcript. Codex = independent oracle, reviewer, adversary.**
 
 ## 1. Who does what, per phase
-| Phase (hours) | Claude Code | Codex | Why two models |
+| Phase | Claude Code | Codex | Why two models |
 |---|---|---|---|
-| Spec (0-1) | Writes SPEC.md from problem_statement (Plan mode, effort high) | **Independently** writes SPEC-codex.md from the same statement, without seeing Claude's | Diff the two specs: every disagreement is an ambiguity to resolve before code |
-| Plan (1-1.5) | Plan + architecture | Staff-engineer review of the plan (prompt 02) | Reviewer never saw the reasoning |
-| Tests first (1.5-2.5) | n/a | **Writes failing contract and gate tests from SPEC.md only** (tests/oracle/), without seeing implementation | Tests from a different model don't share the builder's blind spots |
-| Engine (2.5-5) | Builds the deterministic engine until oracle tests pass | Idle or hand-derives expected answers for 10 sample rows (see §3) | |
-| Agent + gate (5-7) | Builds the tool loop, seen sets, diff gate, transport | Attack pass (prompt 07): injection, made-up IDs, budget, cache | |
-| Iterate (7-end-25%) | Change records, one change at a time | Re-derives wrong rows independently; reviews each change's diff | Second opinion on every "fix" before it ships |
-| Freeze (last 25%) | simplifier, spec-reviewer, docs from live numbers | `/review` against main: correctness only; docs-vs-code number check | Fresh eyes on the final zip |
+| Spec | Writes SPEC.md from problem_statement (Plan mode, effort high) | **Independently** writes SPEC-codex.md from the same statement, without seeing Claude's | Diff the two specs: every disagreement is an ambiguity to resolve before code |
+| Plan | Plan + architecture | Staff-engineer review of the plan (prompt 02) | Reviewer never saw the reasoning |
+| Tests first | n/a | **Writes failing contract and gate tests from SPEC.md only** (tests/oracle/), without seeing implementation | Tests from a different model don't share the builder's blind spots |
+| Engine | Builds the deterministic engine until oracle tests pass | Idle or hand-derives expected answers for 10 sample rows (see §3) | |
+| Agent + gate | Builds the tool loop, seen sets, diff gate, transport | Attack pass (prompt 07): injection, made-up IDs, budget, cache | |
+| Iterate | Change records, one change at a time | Re-derives wrong rows independently; reviews each change's diff | Second opinion on every "fix" before it ships |
+| Freeze (5 PM IST) | simplifier, spec-reviewer, docs from live numbers | `/review` against main: correctness only; docs-vs-code number check | Fresh eyes on the final zip |
 
 ## 2. Getting the most out of Claude Code
 - **Effort ladder:** `medium` for routine work, `high` for engine and gate, `xhigh` for "why is this row wrong" in code you didn't write, `ultrathink` for one hard turn, `max` only for a stuck bug you're leaving it alone with. Don't leave `max` on.
@@ -42,7 +42,7 @@ For the single hardest component (usually the class-boundary rule or the ownersh
 4. Claude's turn shows: findings received, reproductions, accepted/rejected with reasons. That's the "iteration & verification" and "direction & ownership" slices of the transcript score.
 
 ## 6. Capacity and rate limits
-24 hours of heavy use can hit plan rate limits. [Likely] Keep both agents warm: if one is limited, the other carries the current phase (Codex can build; Claude can review). Check `/usage` (Claude) and `/status` (Codex) at hour 6 and hour 12.
+24 hours of heavy use can hit plan rate limits. [Likely] Keep both agents warm: if one is limited, the other carries the current phase (Codex can build; Claude can review). Check `/usage` (Claude) and `/status` (Codex) after the first end-to-end run and again mid-iteration.
 
 ## 7. Codex credit prize
 Past editions gave Codex credits to the top 3 who built with Codex. Make sure Codex's work is visible in the logged transcript (per the Dec rules on log.txt).
