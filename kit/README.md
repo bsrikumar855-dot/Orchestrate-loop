@@ -57,5 +57,6 @@ Then paste prompt 01 in `prompts/PROMPTS.md` as the first Claude Code message.
 - `templates/`: DECISIONS.md, CONSTANTS.md, CHANGELOG-RECORD.md, FAILURE-MODES.md, INTERVIEW.md
 - `prompts/PROMPTS.md`: 01 kickoff → 08 freeze + interview drill, in order
 - `TIMELINE.md`: pre-event days + event-day hour plan
+- `OCT1-TEARDOWN.md`: full reverse-engineering of the Oct #1 repo (data flow, 8 tools, gate, reliability, tests, README). Patterns only
 - `WINNERS-AUDIT.md`: winners' repos audited; default architecture (tools → loop → submit → gate)
 - `OCT-AUDIT.md`: the three Oct gaps (no agent loop, oversized code, interview clarity) and what to keep
