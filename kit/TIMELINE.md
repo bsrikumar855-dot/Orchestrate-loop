@@ -1,0 +1,24 @@
+# Timeline
+
+## Pre-event (Dec 2 → Dec 11)
+| Day | Do | Done when |
+|---|---|---|
+| Dec 2-3 | Install Codex CLI + Claude Code; confirm GPT-6.2 Sol/Astra access on the credits account (or personal key for the dry run); verify `.codex/config.toml` keys against the docs | `codex` and `claude` both start in a test repo with this kit |
+| Dec 4-5 | **Dry run in ORCA** on your Oct repo (Claude worktree + Codex worktree, one handoff each way, then read log.txt for clean turns): prompts 02 (Codex plan review), 07 (Codex attack). Measure what Codex finds that Claude missed | ≥1 real reproduced finding, or a decision that the reviewer role isn't worth it |
+| Dec 6 | Audit Oct code zip against orchestrate-core §8: list what cost the 6.6 points | written list |
+| Dec 7, 9, 11 | **Mock interviews** (adversary judge mode, or a friend), 30 min, out loud, Oct repo | each round scored; the weakest answer rewritten |
+| Dec 10 | Write a throwaway 50-line Responses API tool-loop script with gpt-6.2-sol + strict schema, to learn the API quirks (cached tokens, reasoning items, errors) | script runs; quirks noted in CLAUDE.append.md Gotchas |
+| Dec 11 | Rest. Re-read the rules page. Charge, sleep | |
+
+## Event day (hours from start; scale to the real window)
+| Hour | Gate | Who | Output |
+|---|---|---|---|
+| 0-0.5 | 0 rubric | you | rules checked (README list), kit installed + committed, ORCA worktrees created, log.txt path confirmed |
+| 0.5-1.5 | 1 plan | Claude (01) → Codex (02) | SPEC.md, plan reviewed |
+| 1.5-2.5 | 2 architecture | Claude (03) | DECISIONS/CONSTANTS/FAILURE-MODES/threat model |
+| 2.5-6 | 4 implement | Claude (04) | end-to-end run + tests + cache |
+| ~6 | baseline | Claude (05) | noise floor + field-level baseline |
+| 6-end-25% | iterate + 3 robustness | Claude (06) ∥ Codex (07) | change records; adversarial tests |
+| midpoint | 7 self-score | you | `orchestrate evaluate` + `mentor` |
+| last 25% | 5,9 | Claude (08) + simplifier + spec-reviewer | frozen artifacts |
+| last 1-2 h | 8 interview | adversary judge ×2 | INTERVIEW.md filled, rehearsed |

@@ -25,6 +25,24 @@ It gives a fresh Claude session the working memory of a previous run, so it star
 
 The outer loop is the phase-gate sequence (rubric → plan → architecture → robustness → build → justifications → transcript → self-score → interview → release). Self-scoring is the one gate never skipped.
 
+## Dec 2026 kit (`kit/`)
+
+Drop-in assets for the Dec 12 edition, built for Claude Code (Opus 5.5) as builder and Codex (GPT-6.2) as independent reviewer, run side by side in ORCA worktrees.
+
+| Path | What it is |
+|---|---|
+| `kit/README.md` | Roles, install steps, ORCA + shared `log.txt` rule, day-1 checklist |
+| `kit/TIMELINE.md` | Dec 2-11 prep plan and the event-day hour plan |
+| `kit/.claude/skills/` | `orchestrate-core`, `principal-architect`, `claude-code-max`, `top-finishers` |
+| `kit/.claude/agents/` | `spec-reviewer`, `adversary` (read-only), `simplifier` |
+| `kit/.claude/settings.json` | Format-on-edit hook, tests-must-pass Stop hook, `.env` deny rules |
+| `kit/.agents/skills/` | The same skills for Codex, plus `codex-review` |
+| `kit/.codex/config.toml` | Codex defaults (reviewer profile + bulk profile) |
+| `kit/templates/` | DECISIONS, CONSTANTS, CHANGELOG-RECORD, FAILURE-MODES, INTERVIEW |
+| `kit/prompts/PROMPTS.md` | Prompts 01 kickoff → 08 freeze + interview drill |
+
+Install: see `kit/README.md`. Never overwrite the starter `CLAUDE.md` or `AGENTS.md`.
+
 ## Core idea
 
 > Deterministic core, LLM language layer. Code owns every number and decision; the model extracts evidence and writes explanations.
