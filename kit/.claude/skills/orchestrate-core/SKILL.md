@@ -18,6 +18,9 @@ description: Engineering principles for building the Orchestrate submission's ag
 ## 2. Agent loop (MANDATORY: Oct lost the 30% "agent architecture" slice here)
 Oct audit: the model was called in 2 places (batch intent, image extraction), each a single call in a fixed pipeline. No tools, no loop. The rubric calls that "a hardcoded workflow with LLM calls".
 Dec rule: evidence gathering goes behind 2-3 tools the model calls in a loop (e.g. search_evidence, read_record, lookup_identity). The model decides which tool, which arguments, how many calls, and when to stop. Code still makes every final decision on the observation record it returns. A loop that exists but is never really used doesn't count: the trace must show varied tool sequences across rows.
+
+**Default shape (every audited winner; Oct #1 on our exact Oct task, see WINNERS-AUDIT.md):**
+read-only tools → model loop (`tool_choice=required`, call cap, budget) → final answer as a `submit_*` tool with a strict schema → deterministic engine computes its own answer privately → gate diffs, repairs or rejects. The model never sees the engine's answer. If the model-first version fails, keep the model as the investigator and move the rules into the gate. Don't remove the model.
 - Raw Responses API tool loop in one readable named function (`run_agent(row) -> ObservationRecord`).
 - The model chooses tools, arguments, how many calls, and when to stop. Code supplies: step cap, final-answer schema, fallback.
 - Prefer a workflow (fixed chain) where steps are predictable, and an agent loop only where they're not. Write down which and why in DECISIONS.md.
@@ -65,6 +68,8 @@ Dec rule: evidence gathering goes behind 2-3 tools the model calls in a loop (e.
 - Tests: unit tests for every rule, the tie-break test where every criterion disagrees, seam tests, the replay-identical test, the CSV contract test.
 - Small named modules: `perception/`, `decide/` (pure), `io/`, `agent/`. No dead code, no TODOs, no commented-out blocks.
 - **Function cap: 60 lines.** Oct had 368/242/120-line functions. A test fails the build on any function over 60 lines in shipped code.
-- **Lean zip.** Oct shipped 11.5k lines, about half of it analysis/eval tooling (one profiling file was 1,417 lines). Judges grade only visible code; extra code buries the decision path. Ship: agent + core + tests + one eval script. Keep profiling/analysis out of `code/` (or out of the zip if the rules allow).
+- **Lean zip (~3-4.5k lines; winners shipped 2.7k-4.5k).** Oct shipped 11.5k lines, about half of it analysis/eval tooling (one profiling file was 1,417 lines). Judges grade only visible code; extra code buries the decision path. Ship: agent + core + tests + one eval script. Keep profiling/analysis out of `code/` (or out of the zip if the rules allow).
 - A reviewer must find the entry point → agent loop → decision function → writer in under 2 minutes. Name that path in the README's first screen.
 - Ship DECISIONS.md, CONSTANTS.md, FAILURE-MODES.md and the cache.
+- Key evaluation numbers go in Markdown prose (README + evaluation report), not only in .json/.csv.
+- Package from an explicit inclusion list; unzip into an empty dir, install, re-run, byte-compare output, scan for secrets.
