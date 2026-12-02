@@ -1,7 +1,7 @@
 # Orchestrate Kit: Dec 12, 2026 (target: #1)
 
 Locked plan. Oct baseline: 81.5 (#50). Transcript 9.5 · Interview 19.5 · CSV 29.1 · Code 23.4.
-Targets: Transcript ≥9.5 · **Interview ≥26** · CSV ≥29 · **Code ≥27** → about 91.5.
+Targets: Transcript ≥9.4 · **Interview ≥26** · CSV ≥29 · **Code ≥24.5** → about 89 (Oct #1 was 88.6).
 
 ## Roles (do not blur)
 | Agent | Model | Job | Touches |
@@ -57,6 +57,7 @@ Then paste prompt 01 in `prompts/PROMPTS.md` as the first Claude Code message.
 - `templates/`: DECISIONS.md, CONSTANTS.md, CHANGELOG-RECORD.md, FAILURE-MODES.md, INTERVIEW.md
 - `prompts/PROMPTS.md`: 01 kickoff → 08 freeze + interview drill, in order
 - `TIMELINE.md`: pre-event days + event-day hour plan
+- `DUAL-AGENT-PLAYBOOK.md`: Claude + Codex at full capacity: per-phase split, independent spec/tests/oracle, bake-off, handoff protocol, effort ladder, rate limits
 - `OCT1-TEARDOWN.md`: full reverse-engineering of the Oct #1 repo (data flow, 8 tools, gate, reliability, tests, README). Patterns only
 - `WINNERS-AUDIT.md`: winners' repos audited; default architecture (tools → loop → submit → gate)
 - `OCT-AUDIT.md`: the three Oct gaps (no agent loop, oversized code, interview clarity) and what to keep
