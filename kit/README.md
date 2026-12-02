@@ -16,14 +16,14 @@ One writer per source file. Codex findings come back as text and get pasted into
 ## Install (event day, after unzipping the starter repo)
 ```bash
 # 1. NEVER overwrite starter CLAUDE.md (@AGENTS.md import drives log.txt). Append only:
-cat orchestrate-kit/CLAUDE.append.md >> CLAUDE.md
+cat kit/CLAUDE.append.md >> CLAUDE.md
 # 2. Claude Code assets
-mkdir -p .claude && cp -r orchestrate-kit/.claude/skills orchestrate-kit/.claude/agents .claude/
-cp orchestrate-kit/.claude/settings.json .claude/settings.json   # merge by hand if starter ships one
+mkdir -p .claude && cp -r kit/.claude/skills kit/.claude/agents .claude/
+cp kit/.claude/settings.json .claude/settings.json   # merge by hand if starter ships one
 # 3. Codex assets (do NOT touch starter AGENTS.md)
-mkdir -p .agents .codex && cp -r orchestrate-kit/.agents/skills .agents/ && cp orchestrate-kit/.codex/config.toml .codex/
+mkdir -p .agents .codex && cp -r kit/.agents/skills .agents/ && cp kit/.codex/config.toml .codex/
 # 4. Templates
-cp orchestrate-kit/templates/*.md .
+cp kit/templates/*.md kit/OCT-AUDIT.md .
 # 5. Commit .claude/ and .agents/ so every ORCA worktree gets them
 git add .claude .agents .codex CLAUDE.md *.md && git commit -m "Add agent kit"
 ```
@@ -57,3 +57,4 @@ Then paste prompt 01 in `prompts/PROMPTS.md` as the first Claude Code message.
 - `templates/`: DECISIONS.md, CONSTANTS.md, CHANGELOG-RECORD.md, FAILURE-MODES.md, INTERVIEW.md
 - `prompts/PROMPTS.md`: 01 kickoff → 08 freeze + interview drill, in order
 - `TIMELINE.md`: pre-event days + event-day hour plan
+- `OCT-AUDIT.md`: the three Oct gaps (no agent loop, oversized code, interview clarity) and what to keep
