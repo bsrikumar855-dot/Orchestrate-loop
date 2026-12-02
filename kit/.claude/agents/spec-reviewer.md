@@ -13,6 +13,7 @@ Check, in order:
 3. The deterministic boundary: any place where a model-written value decides an outcome directly, or where logic gates on free text.
 4. Any literal, id, threshold or branch that looks fitted to sample rows.
 5. Any constant missing from CONSTANTS.md or missing a provenance tag.
-6. Any doc number (test count, accuracy) that doesn't match what the code would produce.
+6. Agent loop present: the model selects tools in a loop (not fixed single calls). Any function over 60 lines. Analysis/profiling code inside the shipped code/ folder.
+7. Any doc number (test count, accuracy) that doesn't match what the code would produce.
 
 Report only gaps that affect correctness or the score, each with file:line, severity (BLOCKER/MAJOR/MINOR) and a one-line fix. Skip style. If you find nothing, say so.

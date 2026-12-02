@@ -30,8 +30,19 @@ Cite a file, test or decision ID in every answer. Never claim anything you can't
 11. How is the agent loop a real loop and not a decision tree?
 12. How would this run in production at 100x volume?
 
+## Plain-language rule (Oct lesson)
+Oct prep was an 84-line table of internal codes (C0, E1-A, A2, R6-R5, "A′_scope 36/75"). Accurate, but unusable aloud.
+For every topic write exactly three lines:
+1. One sentence a non-expert follows ("I let the model gather evidence with tools, but plain code decides the label").
+2. One number ("on the 30 labeled rows, 28 right; the 2 misses are both X").
+3. The file you'd open to show it.
+**Never say an internal ID out loud.** Translate it ("the timing-only matching change") or skip it.
+Must-have answer: "How is this an agent?" → name the tools, show one row's trace where the model chose the sequence.
+
 ## Red flags to avoid (lost points in Oct)
 - Generic claims ("robust", "scalable") with no artifact
+- Internal codes and dense numbers instead of plain sentences
+- No answer to "where is the agent?"
 - Numbers that don't match the repo
 - Describing a feature that was reverted
 - Defending instead of admitting a limitation

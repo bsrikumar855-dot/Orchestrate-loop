@@ -23,7 +23,7 @@ cp orchestrate-kit/.claude/settings.json .claude/settings.json   # merge by hand
 # 3. Codex assets (do NOT touch starter AGENTS.md)
 mkdir -p .agents .codex && cp -r orchestrate-kit/.agents/skills .agents/ && cp orchestrate-kit/.codex/config.toml .codex/
 # 4. Templates
-cp orchestrate-kit/templates/*.md .
+cp orchestrate-kit/templates/*.md orchestrate-kit/OCT-AUDIT.md .
 # 5. Commit .claude/ and .agents/ so every ORCA worktree gets them
 git add .claude .agents .codex CLAUDE.md *.md && git commit -m "Add agent kit"
 ```
@@ -57,3 +57,4 @@ Then paste prompt 01 in `prompts/PROMPTS.md` as the first Claude Code message.
 - `templates/`: DECISIONS.md, CONSTANTS.md, CHANGELOG-RECORD.md, FAILURE-MODES.md, INTERVIEW.md
 - `prompts/PROMPTS.md`: 01 kickoff → 08 freeze + interview drill, in order
 - `TIMELINE.md`: pre-event days + event-day hour plan
+- `OCT-AUDIT.md`: the three Oct gaps (no agent loop, oversized code, interview clarity) and what to keep

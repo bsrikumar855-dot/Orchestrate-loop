@@ -12,6 +12,7 @@ Gate 0-1 now, no code yet:
 4. An 'Out of scope' list: what we will NOT build, and why.
 5. Propose 2 architectures (workflow vs agent loop for the perception layer) with tradeoffs. Recommend one.
 Runtime model: gpt-6.2-sol via the OpenAI Responses API, strict structured outputs, $90 hard budget.
+Read OCT-AUDIT.md first: the plan must fix all three Oct gaps (no agent loop, oversized code, interview clarity).
 Stop after the plan. I'll have it reviewed before you build.
 
 ---
@@ -28,7 +29,7 @@ Then gate 2: write DECISIONS.md (D-1…), CONSTANTS.md, FAILURE-MODES.md and the
 
 ---
 ## 04 · Build slice 1: end-to-end skeleton (Claude Code, auto-accept)
-Build the thinnest end-to-end path: input reader → run_agent() (Responses API tool loop, step cap, strict schema, retry-once, escalation fallback) → pure decide() → validated atomic CSV writer. Content-addressed cache + `--from-cache` replay. Cost tracker with hard stop. Tests: CSV contract, no-partial-write, replay-identical, injection isolation, ablation per rule, tie-break where every criterion disagrees, a literal-grep anti-overfit test.
+Build the thinnest end-to-end path: input reader → run_agent() (Responses API tool loop with 2-3 evidence tools the model chooses between, step cap, strict schema, retry-once, escalation fallback; NOT single fixed LLM calls) → pure decide() → validated atomic CSV writer. Content-addressed cache + `--from-cache` replay. Cost tracker with hard stop. Tests: CSV contract, no-partial-write, function-size cap (60 lines), tool-loop trace test (rows show varied tool sequences), replay-identical, injection isolation, ablation per rule, tie-break where every criterion disagrees, a literal-grep anti-overfit test.
 Done when: full sample run completes; `pytest -q` passes; replay is byte-identical. Show the commands and their output.
 
 ---
