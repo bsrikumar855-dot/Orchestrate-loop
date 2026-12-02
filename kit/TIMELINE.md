@@ -10,15 +10,18 @@
 | Dec 10 | Run prompts/PREP.md P2: throwaway Responses API tool-loop + gate prototype with gpt-6.2-sol + strict schema, to learn the API quirks (cached tokens, reasoning items, errors) | script runs; quirks noted in CLAUDE.append.md Gotchas |
 | Dec 11 | Rest. Re-read the rules page. Charge, sleep | |
 
-## Event day (hours from start; scale to the real window)
-| Hour | Gate | Who | Output |
-|---|---|---|---|
-| 0-0.5 | 0 rubric | you | rules checked (README list), kit installed + committed, ORCA worktrees created, log.txt path confirmed |
-| 0.5-1.5 | 1 plan | Claude (01) ∥ Codex (02b independent spec + oracle) → Codex (02) | SPEC.md diffed with SPEC-codex.md, plan reviewed |
-| 1.5-2.5 | 2 architecture | Claude (03) | DECISIONS/CONSTANTS/FAILURE-MODES/threat model |
-| 2.5-6 | 4 implement | Claude (04) | end-to-end run + tests + cache |
-| ~6 | baseline | Claude (05) | noise floor + field-level baseline |
-| 6-end-25% | iterate + 3 robustness | Claude (06) ∥ Codex (07) | change records; adversarial tests |
-| midpoint | 7 self-score | you | `orchestrate evaluate` + `mentor` |
-| last 25% | 5,9 | Claude (08) + simplifier + spec-reviewer | frozen artifacts |
-| last 1-2 h | 8 interview | adversary judge ×2 | INTERVIEW.md filled, rehearsed |
+## Event day: order, not clock
+No hour targets. **Build until 5 PM IST, then package and submit. The interview comes after, in its own window, fresh.**
+
+| # | Step | Gate | Who | Output |
+|---|---|---|---|---|
+| 1 | Setup | 0 rubric | you | rules checked (README list), kit installed + committed, ORCA worktrees created, log.txt path confirmed |
+| 2 | Spec | 1 plan | Claude (01) ∥ Codex (02b independent spec + oracle) → Codex (02) | SPEC.md diffed with SPEC-codex.md, plan reviewed |
+| 3 | Architecture | 2 | Claude (03) | DECISIONS/CONSTANTS/FAILURE-MODES/threat model |
+| 4 | First end-to-end run | 4 implement | Claude (04) | engine + loop + gate + cache + tests, whole sample through |
+| 5 | Baseline | | Claude (05) | noise floor + field-level baseline |
+| 6 | Iterate | 3 robustness | Claude (06) ∥ Codex (07) | change records; adversarial tests. Self-score (gate 7) once along the way |
+| 7 | Freeze + package | 5, 9 | Claude (08) + simplifier + spec-reviewer | at 5 PM: stop features; clean-room package, re-run, byte-compare, submit |
+| 8 | Interview | 8 | you | after submission, rested |
+
+Only rule on order: get one full end-to-end run (step 4) before polishing any single part.
